@@ -1,0 +1,191 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXFileReference section */
+		118DBB12466100FF00000006 /* Fluxline.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fluxline.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		118DBB12466100FF00000010 /* Fluxline.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Fluxline.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		118DBB12466100FF00000005 /* Fluxline */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Fluxline;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		118DBB12466100FF00000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		118DBB12466100FF00000003 = {
+			isa = PBXGroup;
+			children = (
+				118DBB12466100FF00000005 /* Fluxline */,
+				118DBB12466100FF00000004 /* Products */,
+				118DBB12466100FF00000010 /* Fluxline.xcconfig */,
+			);
+			sourceTree = "<group>";
+		};
+		118DBB12466100FF00000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				118DBB12466100FF00000006 /* Fluxline.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		118DBB12466100FF00000002 /* Fluxline */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 118DBB12466100FF0000000B /* Build configuration list for PBXNativeTarget "Fluxline" */;
+			buildPhases = (
+				118DBB12466100FF00000007 /* Sources */,
+				118DBB12466100FF00000008 /* Frameworks */,
+				118DBB12466100FF00000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				118DBB12466100FF00000005 /* Fluxline */,
+			);
+			name = Fluxline;
+			packageProductDependencies = (
+			);
+			productName = Fluxline;
+			productReference = 118DBB12466100FF00000006 /* Fluxline.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		118DBB12466100FF00000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					118DBB12466100FF00000002 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = 118DBB12466100FF0000000A /* Build configuration list for PBXProject "Fluxline" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 118DBB12466100FF00000003;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 118DBB12466100FF00000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				118DBB12466100FF00000002 /* Fluxline */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		118DBB12466100FF00000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		118DBB12466100FF00000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		118DBB12466100FF0000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		118DBB12466100FF0000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		118DBB12466100FF0000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 118DBB12466100FF00000010 /* Fluxline.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		118DBB12466100FF0000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 118DBB12466100FF00000010 /* Fluxline.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		118DBB12466100FF0000000A /* Build configuration list for PBXProject "Fluxline" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				118DBB12466100FF0000000C /* Debug */,
+				118DBB12466100FF0000000D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		118DBB12466100FF0000000B /* Build configuration list for PBXNativeTarget "Fluxline" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				118DBB12466100FF0000000E /* Debug */,
+				118DBB12466100FF0000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 118DBB12466100FF00000001 /* Project object */;
+}

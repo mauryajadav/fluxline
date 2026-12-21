@@ -1,0 +1,23 @@
+[package]
+name = "fluxline"
+version = "1.0.0"
+edition = "2024"
+description = "Local-first personal finance tracker for Mac and iPhone with budgets, cash flow and optional Plaid sync"
+license = "MIT"
+repository = "https://github.com/mauryajadav/fluxline"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time", "sync", "process"] }
+tower-http = { version = "0.6", features = ["fs", "set-header"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+csv = "1"
+dotenvy = "0.15"
+sha2 = "0.10"
+ring = "0.17"
+uuid = { version = "1", features = ["v4"] }
+anyhow = "1"
