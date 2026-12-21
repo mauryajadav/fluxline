@@ -22,6 +22,20 @@ For a blank ledger, copy [.env.example](.env.example) to `.env` in the fresh che
 
 Run `make package` from a Git checkout to create `dist/Fluxline.zip` from the current commit. Review tracked files before distributing. Extract the ZIP and run the quick start from the Fluxline folder. For a Mac release build, run `cargo build --release --locked` and launch `./target/release/fluxline` from the project root so it can find `public/`. Build the iPhone app separately in Xcode with your own team and unique bundle identifier.
 
+## Architecture
+
+After pairing, you can edit on either device while the other is offline. The iPhone starts sync when it can reach the Mac. Plaid is optional and each device manages its own bank downloads.
+
+![Mac and iPhone maintain separate ledgers and exchange queued edits and reconciled state over Tailscale](docs/images/architecture.svg)
+
+### Inside a sync
+
+If you change a transaction note on the train, the iPhone saves it locally. At the next exchange, the Mac compares the original and proposed values with its current copy. If both devices changed the same note differently, you can review it under **Resolve changes**.
+
+![Four stages of sync from encrypted local storage through authentication and bank verification to conflict handling](docs/images/sync.svg)
+
+[Explore storage, API routes and conflict rules](docs/ARCHITECTURE.md)
+
 ## Documentation
 
 | Start here | What you’ll find |
