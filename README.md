@@ -1,26 +1,30 @@
 # Fluxline
 
-Fluxline is a personal finance tracker for one owner. The Mac runs a Rust server and a browser dashboard. The native iPhone app keeps its own encrypted ledger. Both can fetch transactions from Plaid and work independently after setup. They exchange changes through a private Tailscale connection. No hosted Fluxline server is required.
+Fluxline is a local-first personal finance tracker for Mac and iPhone. See what you earned, where it went and what is due next. Import statements, set budgets and track net worth without running a hosted database. Plaid bank downloads are optional.
+
+[Mac dashboard](#mac-dashboard) · [iPhone app](#iphone-app) · [Architecture](#architecture) · [Install on Mac](#install-on-mac) · [Install on iPhone](#install-on-iphone)
+
+## Mac dashboard
 
 ![Fluxline overview showing sample cash flow, spending and upcoming payments](docs/images/overview.png)
 
-## Follow a month of spending
+### Follow a month of spending
 
 Start with the overview to compare income and expenses, see what is due next and track net worth. Open Activity to find a purchase, correct its category or review an import. Set category budgets and use Trends to see how spending changes over time. You can start with CSV files and add Plaid later.
 
 ![Activity showing fictional purchases and category filters](docs/images/transactions.png)
 
-Both screenshots use the built-in sample ledger. No bank connection is needed to try it.
+## iPhone app
 
-## Quick start
+Check cash flow in **Overview**, edit purchases in **Activity** and compare monthly limits in **Budgets**. Once paired, the native app saves edits on the phone even when the Mac is off.
 
-In a fresh checkout on macOS with current stable Rust installed, run `cargo run --locked` and open [the dashboard](http://127.0.0.1:4317/). Stop it with Control-C. If another installation is running, use the isolated demo below.
+<p align="center">
+  <img src="docs/images/iphone-Home.jpg" width="31%" alt="iPhone Overview with sample net worth and cash flow">
+  <img src="docs/images/iphone-Activity.jpg" width="31%" alt="iPhone Activity with sample purchases">
+  <img src="docs/images/iphone-Budgets.jpg" width="31%" alt="iPhone Budgets with six months of sample spending">
+</p>
 
-For a blank ledger, copy [.env.example](.env.example) to `.env` in the fresh checkout and set `LEDGER_PROFILE=personal`. Restart the server. Keep the local SQLite files, credentials and bank exports private. The dashboard is intended for a trusted local machine. Never expose it to the public internet.
-
-## Package the source
-
-Run `make package` from a Git checkout to create `dist/Fluxline.zip` from the current commit. Review tracked files before distributing. Extract the ZIP and run the quick start from the Fluxline folder. For a Mac release build, run `cargo build --release --locked` and launch `./target/release/fluxline` from the project root so it can find `public/`. Build the iPhone app separately in Xcode with your own team and unique bundle identifier.
+All Mac and iPhone screenshots use the built-in sample ledger.
 
 ## Architecture
 
@@ -35,6 +39,36 @@ If you change a transaction note on the train, the iPhone saves it locally. At t
 ![Four stages of sync from encrypted local storage through authentication and bank verification to conflict handling](docs/images/sync.svg)
 
 [Explore storage, API routes and conflict rules](docs/ARCHITECTURE.md)
+
+## Install on Mac
+
+Install [Rust and Cargo](https://rustup.rs/) and Git. In Terminal, run
+
+```sh
+git clone https://github.com/mauryajadav/fluxline.git
+cd fluxline
+cargo run --locked
+```
+
+Open [the dashboard](http://127.0.0.1:4317/). A fresh checkout starts with sample data and disables Plaid. Keep Terminal running while you use the dashboard. Press Control-C to stop. If another installation is running, use the [isolated demo](#run-a-separate-demo).
+
+For a blank ledger, stop the server, run `cp -n .env.example .env` in the checkout, set `LEDGER_PROFILE=personal` in `.env` and run `cargo run --locked` again. Choose your profile before pairing. Keep the database, credentials and exports private. Never expose the Mac editor to the internet.
+
+## Install on iPhone
+
+The native app builds from source. You need Xcode 26 or later with the iOS platform, an Apple developer account and an iPhone running iOS 17 or later with a passcode.
+
+1. On the Mac, open `ios/Fluxline.xcodeproj` in Xcode. Sign in under Xcode settings. Set a unique bundle identifier in `ios/Fluxline.xcconfig` and select your team under **Signing & Capabilities**.
+2. Connect and trust the iPhone. Enable Developer Mode if prompted. Choose the phone as the run destination and press **⌘R**.
+3. Run Fluxline on the Mac and connect both devices to the same [Tailscale](https://tailscale.com/download) network. In the dashboard, open **Settings → iPhone companion → Start private link**.
+4. Under **Native iPhone app**, choose **Create native sync key**. Authenticate on the phone, enter the private HTTPS URL and native key, then tap **Pair with Mac**. Keep the key private.
+5. Verify the ledger and check **More → Sync & bank connections → Last Mac sync**. For updates, keep the same signing team and bundle ID.
+
+See the [Xcode guide](ios/README.md) for device setup and the [iPhone guide](docs/IOS_APP.md) for offline use and conflict resolution.
+
+## Package the source
+
+Run `make package` from a Git checkout to create `dist/Fluxline.zip` from the current commit. Review tracked files before distributing. Extract the ZIP and run the quick start from the Fluxline folder. For a Mac release build, run `cargo build --release --locked` and launch `./target/release/fluxline` from the project root so it can find `public/`. Build the iPhone app separately in Xcode with your own team and unique bundle identifier.
 
 ## Documentation
 
