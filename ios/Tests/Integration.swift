@@ -193,6 +193,15 @@ final class Fixture: Transport {
         try book.put("store", .rule(value: Rule(kind: "expense", category: "Dining")))
         let csv =
             "date,description,amount,order,card number\n2026-11-11,\"Lunch, etc / cafe\",-10.59,first,redact-me\n2026-11-11,\"Lunch, etc / cafe\",-10.59,second,redact-me"
+        precondition(cents("($1,222.30)", signed: true) == -122230)
+        precondition(cents("12,34") == 1234)
+        precondition(cents("1$2") == nil && cents("1,23,456") == nil)
+        for row in ["2026-11-11,Cafe,12,34", "11/bad/11/2026,Cafe,12", "11//11/2026,Cafe,12"] {
+            let invalid = try? CSVPreview(
+                "date,description,amount\n" + row, account: a, ledger: book.visible,
+                kind: "Statement", date: "2026-01-01", invert: false)
+            precondition(invalid == nil)
+        }
         let values = "date,value,flow,benchmark\n2025-01-01,100,0,100\n2026-01-01,115,5,102"
         let holdings = "symbol,asset_class,value\nABC,Stock,115"
         for (kind, input) in [("Statement", csv), ("Valuations", values), ("Holdings", holdings)] {

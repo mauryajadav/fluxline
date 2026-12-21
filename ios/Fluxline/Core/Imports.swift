@@ -63,6 +63,7 @@ struct CSVPreview {
         let maximum: Int64 = 100_000_000_000_000
         for (index, row) in contents.dropFirst().enumerated() {
             let error = Failure("Check the columns, dates and amounts on row \(index+2).")
+            guard row.count == header.count else { throw error }
             func field(_ choices: String...) -> String? {
                 for name in choices {
                     if let i = header.firstIndex(of: name), i < row.count, !row[i].isEmpty { return row[i] }
@@ -83,8 +84,14 @@ struct CSVPreview {
                 continue
             }
             guard var day = field("date", "posting_date", "transaction_date", "post_date") else { throw error }
-            let us = day.split(separator: "/").compactMap { Int($0) }
-            if us.count == 3 { day = String(format: "%04d-%02d-%02d", us[2], us[0], us[1]) }
+            if day.contains("/") {
+                guard day.range(of: "^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}$", options: .regularExpression) != nil
+                else { throw error }
+                let parts = day.split(separator: "/")
+                guard let month = Int(parts[0]), let number = Int(parts[1]), let year = Int(parts[2])
+                else { throw error }
+                day = String(format: "%04d-%02d-%02d", year, month, number)
+            }
             guard day.count == 10, Day.key(Day.date(day)) == day else { throw error }
             if kind == "Valuations" {
                 guard dates.insert(day).inserted, day <= Day.key(Date()), index < 20000,
@@ -194,7 +201,14 @@ struct CSVPreview {
 
 func decimalInput(_ value: Int64?) -> String { value.map { String(format: "%.2f", dollars($0)) } ?? "" }
 func cents(_ value: String, signed: Bool = false, maximum: Int64 = 100_000_000_000) -> Int64? {
-    var input = value.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: "$", with: "")
+    var input = value.trimmingCharacters(in: .whitespaces)
+    let leadingDollar = input.hasPrefix("$")
+    if leadingDollar { input.removeFirst() }
+    if input.hasPrefix("(") && input.hasSuffix(")") { input = "-" + input.dropFirst().dropLast() }
+    if !leadingDollar, let first = input.first, first == "-" || first == "+",
+        input.dropFirst().first == "$" {
+        input.remove(at: input.index(after: input.startIndex))
+    }
     if input.contains(",") {
         if input.range(of: "^[+-]?[0-9]{1,3}(,[0-9]{3})+([.][0-9]{1,2})?$", options: .regularExpression) != nil {
             input = input.replacingOccurrences(of: ",", with: "")
@@ -204,7 +218,6 @@ func cents(_ value: String, signed: Bool = false, maximum: Int64 = 100_000_000_0
             return nil
         }
     }
-    if input.hasPrefix("(") && input.hasSuffix(")") { input = "-" + input.dropFirst().dropLast() }
     guard input.range(of: "^[+-]?[0-9]{1,13}([.][0-9]{1,2})?$", options: .regularExpression) != nil,
         let n = Decimal(string: input, locale: Locale(identifier: "en_US_POSIX")), signed || n >= 0,
         abs(n) * 100 <= Decimal(maximum)

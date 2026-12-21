@@ -67,7 +67,7 @@ Date,Description,Amount,Transaction ID,Currency,Category,Points
 2026-11-06,Example Market,12.00,refund-018,USD,Groceries,
 ```
 
-Use `YYYY-MM-DD` or `MM/DD/YYYY` dates, a description or merchant, and either an amount or separate debit and credit columns. Headers are case-insensitive. The web form accepts up to 8 MiB and the server supports up to 50,000 statement rows per file.
+Use `YYYY-MM-DD` or `MM/DD/YYYY` dates, a description or merchant, and either an amount or separate debit and credit columns. Headers are case-insensitive. Quote amounts containing commas. Both apps read `"12,34"` as 12.34 and `"1,234.56"` as 1234.56. Each row must have the same number of fields as the header. The web form accepts up to 8 MiB and the server supports up to 50,000 statement rows per file.
 
 **Avoid double counting.** A stable transaction ID is the best duplicate check within an account. Without one, Fluxline uses date, merchant, signed amount, currency and the occurrence number of identical rows in the file. Overlapping Plaid and CSV history can represent the same purchase with different IDs. Prefer separate date ranges.
 

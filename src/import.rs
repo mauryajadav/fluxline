@@ -15,20 +15,55 @@ pub struct Import {
 }
 
 pub fn cents(input: &str) -> Result<i64> {
-    let cleaned = input.trim().replace(['$', ','], "");
+    let input = input.trim();
+    let cleaned = input.strip_prefix('$').unwrap_or(input);
     let (negative, value) = if cleaned.starts_with('(') && cleaned.ends_with(')') {
         (true, &cleaned[1..cleaned.len() - 1])
     } else if let Some(v) = cleaned.strip_prefix('-') {
         (true, v)
     } else {
-        (false, cleaned.strip_prefix('+').unwrap_or(&cleaned))
+        (false, cleaned.strip_prefix('+').unwrap_or(cleaned))
     };
+    let value = if input.starts_with('$') {
+        value
+    } else {
+        value.strip_prefix('$').unwrap_or(value)
+    };
+    // A single comma followed by one or two digits is a decimal separator.
+    let normalized;
+    if let Some((left, right)) = value.split_once(',') {
+        if !left.is_empty()
+            && (1..=2).contains(&right.len())
+            && right.bytes().all(|b| b.is_ascii_digit())
+        {
+            if !left.bytes().all(|b| b.is_ascii_digit()) {
+                bail!("Invalid decimal amount");
+            }
+            normalized = format!("{left}.{right}");
+        } else {
+            let whole = value.split('.').next().unwrap_or_default();
+            let mut groups = whole.split(',');
+            if !(1..=3).contains(&groups.next().unwrap_or_default().len())
+                || groups.any(|group| group.len() != 3)
+                || value
+                    .split_once('.')
+                    .is_some_and(|(_, fraction)| fraction.contains(','))
+            {
+                bail!("Invalid thousands grouping");
+            }
+            normalized = value.replace(',', "");
+        }
+    } else {
+        normalized = value.to_owned();
+    }
+    let value = normalized.as_str();
     let (whole, fraction) = value.split_once('.').unwrap_or((value, ""));
     if whole.is_empty()
         || !whole
             .bytes()
             .chain(fraction.bytes())
             .all(|b| b.is_ascii_digit())
+        || value.ends_with('.')
         || fraction.len() > 2
     {
         bail!("Invalid dollar amount");
@@ -204,8 +239,35 @@ mod tests {
     fn parses_signed_cents() {
         assert_eq!(cents("($1,222.30)").unwrap(), -122230);
         assert_eq!(cents("4.2").unwrap(), 420);
-        assert!(cents("11.999").is_err());
+        assert_eq!(cents("12,34").unwrap(), 1234);
+        assert_eq!(cents("-$1,234,567.89").unwrap(), -123456789);
+        assert_eq!(cents("(12,3)").unwrap(), -1230);
+        for bad in ["11.999", "1,23,456", "1,2.34", "12.3,4", "1$2", "1.", "1,"] {
+            assert!(cents(bad).is_err(), "{bad}");
+        }
     }
+    #[test]
+    fn quoted_decimal_comma_is_exact_and_invalid_rows_prevent_partial_import() {
+        let mut ledger = Ledger {
+            accounts: vec![Account {
+                id: "a".into(),
+                currency: "USD".into(),
+                ..Account::default()
+            }],
+            ..Ledger::default()
+        };
+        let input = |suffix: &str| Import {
+            account: "a".into(),
+            outflows_positive: None,
+            csv: format!("Date,Description,Amount\n2026-11-02,Cafe,\"-12,34\"{suffix}"),
+        };
+        let result = apply(&mut ledger, input("\n2026-11-03,Store,12,34"), true).unwrap();
+        assert_eq!(result["saved"], false);
+        assert!(ledger.transactions.is_empty());
+        apply(&mut ledger, input(""), true).unwrap();
+        assert_eq!(ledger.transactions[0].amount, -1234);
+    }
+
     #[test]
     fn reimport_is_idempotent_and_keeps_legit_identical_rows() {
         let mut l = Ledger {
